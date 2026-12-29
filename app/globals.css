@@ -39,7 +39,7 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(5
 .is-open .burger span:last-child{transform:translateY(-4px) rotate(-45deg)}
 nav a{color:#fff;text-decoration:none;font-weight:600}
 @media(max-width:899px){
-  nav{position:fixed;top:72px;left:0;right:0;height:calc(100dvh - 72px);overflow:auto;background:rgba(5,11,31,.97);display:flex;flex-direction:column;padding:16px 24px 110px;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .55s var(--ease),visibility .55s}
+  nav{position:fixed;top:102px;left:0;right:0;height:calc(100dvh - 102px);overflow:auto;background:rgba(5,11,31,.97);display:flex;flex-direction:column;padding:16px 24px 110px;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .55s var(--ease),visibility .55s}
   .is-open nav{visibility:visible;clip-path:inset(0)}
   nav a:not(.btn){font-family:"Bricolage Grotesque Variable";font-size:1.7rem;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1)}
   nav a{opacity:0;transform:translateY(24px);transition:opacity .4s,transform .5s var(--ease),color .2s}
@@ -253,3 +253,7 @@ footer a{display:block}
 .upload{position:relative;border:2px dashed var(--blue);border-radius:16px;padding:16px;text-align:center;cursor:pointer;overflow-wrap:anywhere}
 .upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .upload:focus-within{outline:3px solid var(--amber);outline-offset:3px}
+.topbar{height:30px;display:flex;align-items:center;font-size:.8rem;color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.topbar>div{text-align:right}
+.topbar a{color:var(--gold);font-weight:700;display:inline-block;line-height:28px}
+footer .copy a{display:inline}

@@ -25,11 +25,11 @@ export default function Layout({ children }) {
       <Header />
       <main id="main" tabIndex={-1}>{children}</main>
       <footer><div className="wrap cols">
-        <div><h2>{site.name}</h2><p>{site.tagline}</p><p>{site.legal}</p></div>
+        <div><h2>{site.name}</h2><p>{site.tagline}</p></div>
         <div><h2>Products</h2>{categories.map(c => <Link key={c.id} href={`/products#${c.id}`}>{c.name}</Link>)}</div>
         <div><h2>Contact</h2><p>{site.address}</p><a href={`mailto:${site.email}`}>{site.email}</a>
           {site.phones.map(p => <a key={p} href={`tel:${p}`}>{p}</a>)}</div>
-      </div><p className="wrap copy">© {new Date().getFullYear()} {site.legal}</p></footer>
+      </div><p className="wrap copy">© 2026 {site.name}<br />A subsidiary of {site.legal}<br />Email: <a href={`mailto:${site.email}`}>{site.email}</a></p></footer>
       <aside aria-label="Quick contact"><a className="wafloat" href={wa()} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
         <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.500 6.5l1-1.6-2.200-1.100-.9 1c-1.300-.5-2.500-1.700-3-3l1-.9-1.100-2.200z" fill="#fff" stroke="none"/></svg>
       </a></aside>
