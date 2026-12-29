@@ -19,6 +19,10 @@ export default function Home() {
           <p className="rise">Real-time monitoring for water, diesel, fuel, LPG, chemical tanks and tanker trucks. Stop theft. Stop run-out. Save money.</p>
           <div className="actions rise"><Link href="/quote" className="btn gold">Get A Free Quote</Link>
             <a className="btn ghost" href={wa()} target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+          <div className="dash">
+            <h2>Your tanks at a glance</h2>
+            <ul>{[["Generator diesel",72,"#ffc61a"],["Water tank",46,"#19c8e6"],["LPG cylinder",23,"#ff7a1a"]].map(([n, v, c]) => <li key={n}><span>{n}<b>{v}%</b></span><i style={{ "--v": v + "%", "--c": c }} /></li>)}</ul>
+          </div>
           <Alerts />
         </div>
         <div className="surf"><Wave /><Wave /></div>

@@ -1,10 +1,9 @@
 import Link from "next/link";
-import Art from "./Art";
 export function Media({ p, i = 0 }) {
   return (
     <div className="media">
-      {p.images ? <img src={`/img/${p.images[i]}.webp`} alt={p.captions?.[i] || p.name} width="900" height="900" loading="lazy" />
-        : <><Art type={p.art} label={`Illustration of ${p.name}`} /><span className="tag">Illustration</span></>}
+      <img src={`/img/${p.images[i]}.webp`} alt={p.render ? `3D concept image of ${p.name}` : p.captions?.[i] || p.name} width="900" height="900" loading="lazy" />
+      {p.render && <span className="tag">3D concept</span>}
     </div>
   );
 }
