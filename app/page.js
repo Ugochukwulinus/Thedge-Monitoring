@@ -27,7 +27,7 @@ export default function Home() {
         </div>
         <div className="surf"><Wave /><Wave /></div>
       </section>
-      <div className="ticker" aria-label={ticker.join(", ")}><div aria-hidden="true">{[...ticker, ...ticker].map((t, i) => <span key={i}>{t}</span>)}</div></div>
+      <div className="ticker" role="img" aria-label={ticker.join(", ")}><div aria-hidden="true">{[...ticker, ...ticker].map((t, i) => <span key={i}>{t}</span>)}</div></div>
       <section><div className="wrap">
         <h2 data-reveal="">What do you want to monitor?</h2>
         <div className="finder">{finder.map(([id, l, c, d], i) => (

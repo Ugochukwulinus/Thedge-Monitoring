@@ -9,10 +9,16 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   useEffect(() => { setOpen(false); document.documentElement.classList.remove("locked"); }, [path]);
   useEffect(() => { document.documentElement.classList.toggle("locked", open); }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    const esc = e => e.key === "Escape" && setOpen(false);
+    addEventListener("keydown", esc);
+    return () => removeEventListener("keydown", esc);
+  }, [open]);
   return (
     <header className={open ? "is-open" : ""}>
       <div className="wrap bar">
-        <Link href="/" className="brand" aria-label="THEDGE MONITORING home">
+        <Link href="/" className="brand">
           <i><img src="/img/mark.png" alt="" /></i><span><b>THEDGE</b><small>MONITORING</small></span>
         </Link>
         <nav id="menu" data-lenis-prevent>
