@@ -5,7 +5,7 @@ import { site, wa } from "@/lib/content";
 export const metadata = { title: "Contact", description: "Visit our Abuja office, call, email or WhatsApp THEDGE MONITORING.", alternates: { canonical: "/contact" } };
 export default function Page() {
   return (<>
-    <PageHead title="Contact Us" sub="Call, WhatsApp, email or visit." />
+    <PageHead scene="road" title="Contact Us" sub="Call, WhatsApp, email or visit." />
     <section><div className="wrap split top">
       <div>
         <h2>Abuja Office</h2><p>{site.address}</p>

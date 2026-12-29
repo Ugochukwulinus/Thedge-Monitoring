@@ -1,4 +1,7 @@
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/figtree";
 import "./globals.css";
+import Effects from "@/components/Effects";
 import Link from "next/link";
 import Header from "@/components/Header";
 import { site, wa, categories } from "@/lib/content";
@@ -9,11 +12,15 @@ export const metadata = {
   description: "Real-time monitoring for water, diesel, fuel, LPG and chemical tanks and tanker trucks. Stop theft and run-out. Abuja, Nigeria.",
   openGraph: { siteName: site.name, type: "website", locale: "en_NG" },
 };
-export const viewport = { themeColor: "#071B45" };
+export const viewport = { themeColor: "#050B1F" };
+const themeScript = `try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")`;
 
 export default function Layout({ children }) {
   return (
-    <html lang="en"><body>
+    <html lang="en" suppressHydrationWarning>
+    <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
+    <body>
+      <Effects />
       <Header />
       <main>{children}</main>
       <footer><div className="wrap cols">

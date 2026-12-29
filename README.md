@@ -10,3 +10,5 @@ Next.js site for GE THEDGE NIG LTD.
 
 ## To confirm with the client
 FAQ answers, technical specifications, enquiry email, WhatsApp number, domain.
+
+Background scenes (`public/img/bg-*.webp`) are original 3D artwork, not photos of client sites. Replace with real photos when available.

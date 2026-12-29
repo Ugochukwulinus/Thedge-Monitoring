@@ -2,22 +2,25 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import ThemeToggle from "./ThemeToggle";
 const nav = [["/","Home"],["/about","About Us"],["/products","Products & Services"],["/how-it-works","How It Works"],["/why-choose-us","Why Choose Us"],["/faqs","FAQs"],["/contact","Contact"]];
 export default function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
-  useEffect(() => setOpen(false), [path]);
+  useEffect(() => { setOpen(false); document.documentElement.classList.remove("locked"); }, [path]);
+  useEffect(() => { document.documentElement.classList.toggle("locked", open); }, [open]);
   return (
-    <header>
+    <header className={open ? "is-open" : ""}>
       <div className="wrap bar">
         <Link href="/" className="brand" aria-label="THEDGE MONITORING home">
-          <img src="/img/mark.png" alt="" /><span><b>THEDGE</b><small>MONITORING</small></span>
+          <i><img src="/img/mark.png" alt="" /></i><span><b>THEDGE</b><small>MONITORING</small></span>
         </Link>
-        <button className="burger" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? "✕" : "☰"}<span className="sr">Menu</span></button>
-        <nav id="menu" className={open ? "open" : ""}>
-          {nav.map(([h, t]) => <Link key={h} href={h} className={(h === "/" ? path === "/" : path.startsWith(h)) ? "on" : ""}>{t}</Link>)}
-          <Link href="/quote" className="btn gold">Get A Quote</Link>
+        <nav id="menu" data-lenis-prevent>
+          {nav.map(([h, t], i) => <Link key={h} href={h} style={{ "--i": i }} onClick={() => setOpen(false)} className={(h === "/" ? path === "/" : path.startsWith(h)) ? "on" : ""}>{t}</Link>)}
+          <Link href="/quote" className="btn gold" style={{ "--i": nav.length }} onClick={() => setOpen(false)}>Get A Quote</Link>
         </nav>
+        <ThemeToggle />
+        <button className="burger" aria-expanded={open} aria-controls="menu" aria-label="Menu" onClick={() => setOpen(!open)}><span /><span /></button>
       </div>
     </header>
   );

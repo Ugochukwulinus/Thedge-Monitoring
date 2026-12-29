@@ -10,11 +10,11 @@ export function Media({ p, i = 0 }) {
 }
 export default function ProductCard({ p }) {
   return (
-    <Link href={`/products/${p.slug}`} className="card product">
+    <Link href={`/products/${p.slug}`} className="card product" data-reveal="">
       <Media p={p} />
       <h3>{p.name}</h3>
       <p>{p.summary}</p>
-      <span className="more">View product →</span>
+      <span className="more">View product</span>
     </Link>
   );
 }

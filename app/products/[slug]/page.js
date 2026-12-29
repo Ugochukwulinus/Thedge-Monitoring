@@ -20,7 +20,7 @@ export default async function Page({ params }) {
     <section><div className="wrap split top">
       <div>{(p.images || [null]).map((_, i) => <figure key={i}><Media p={p} i={i} />{p.captions && <figcaption>{p.captions[i]}</figcaption>}</figure>)}</div>
       <div>
-        <Link href={`/products#${p.cat}`} className="more">← {cat.name}</Link>
+        <Link href={`/products#${p.cat}`} className="more">Back to {cat.name}</Link>
         <h1>{p.name}</h1>
         <p className="lead">{p.summary}</p>
         <h2>Key features</h2>
