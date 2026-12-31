@@ -1,6 +1,23 @@
 {
   "cleanUrls": true,
   "directoryListing": false,
+  "redirects": [
+    { "source": "/products/vf2", "destination": "/products/vf2-um15" },
+    { "source": "/products/um15", "destination": "/products/vf2-um15" },
+    { "source": "/products/jjy-yld4-bs", "destination": "/products/jjy-ylb4s-47" },
+    { "source": "/products/dafs3", "destination": "/products" },
+    { "source": "/products/tnk-gf", "destination": "/products" },
+    { "source": "/products/tnk-gt", "destination": "/products" },
+    { "source": "/products/fsm2", "destination": "/products" },
+    { "source": "/products/dlle-dlls", "destination": "/products" },
+    { "source": "/products/jbb01", "destination": "/products" },
+    { "source": "/products/rtu-modules", "destination": "/products" },
+    { "source": "/products/80ghz-radar", "destination": "/products" },
+    { "source": "/products/tnk-sw", "destination": "/products" },
+    { "source": "/products/portable-indicator", "destination": "/products" },
+    { "source": "/products/fire-truck-control", "destination": "/products" },
+    { "source": "/products/ubm1", "destination": "/products" }
+  ],
   "headers": [
     { "source": "**", "headers": [
       { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" },

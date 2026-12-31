@@ -286,3 +286,5 @@ footer .copy a{display:inline}
   .flagship h3{font-size:2rem}
 }
 @media(min-width:900px){.solution>h2{text-align:center}.solution>.sol{justify-content:center}.split.top .spec{margin-bottom:8px}}
+/* keep the hover lift once a card has faded in */
+.fx .asks a.in:hover{transform:translateY(-4px);transition-delay:0s}
