@@ -5,15 +5,24 @@ export default function Journey() {
   const [active, setActive] = useState(0);
   const list = useRef(null);
   useEffect(() => {
-    // Desktop shows all four steps side by side, so it steps through them on a timer.
-    if (matchMedia("(min-width: 900px)").matches) {
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const t = setInterval(() => setActive(a => (a + 1) % 4), 2500);
-      return () => clearInterval(t);
-    }
-    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setActive(+e.target.dataset.i)), { rootMargin: "-55% 0px -35% 0px" });
-    list.current.querySelectorAll("li").forEach(li => io.observe(li));
-    return () => io.disconnect();
+    // The gauge fills as you scroll. Position is measured on every scroll, so a fast swipe cannot skip a step.
+    const ol = list.current;
+    const update = () => {
+      let step;
+      if (matchMedia("(min-width: 900px)").matches) {
+        // Four cards sit side by side: spread the steps over the scroll distance that moves them up the screen.
+        const top = ol.parentElement.getBoundingClientRect().top;
+        const atTop = top + scrollY, max = document.documentElement.scrollHeight - innerHeight;
+        const start = Math.min(innerHeight * .8, atTop), end = Math.max(innerHeight * .25, atTop - max);
+        step = Math.floor((start - top) / Math.max(1, start - end) * 4);
+      } else {
+        step = [...ol.children].filter(li => li.getBoundingClientRect().top < innerHeight * .62).length - 1;
+      }
+      setActive(Math.min(3, Math.max(0, step)));
+    };
+    update();
+    addEventListener("scroll", update, { passive: true }); addEventListener("resize", update);
+    return () => { removeEventListener("scroll", update); removeEventListener("resize", update); };
   }, []);
   return (
     <div className="journey">
