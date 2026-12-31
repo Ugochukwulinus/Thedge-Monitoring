@@ -69,7 +69,7 @@ export default function EnquiryForm({ quote = false }) {
       {quote && <>
         <label>What do you want to monitor?
           <select name="Monitoring" defaultValue=""><option value="">Select one</option>
-            {["Diesel / fuel tank","Water tank","LPG tank or cylinder","Chemical tank or silo","Vehicle or tanker","Other"].map(o => <option key={o}>{o}</option>)}
+            {["Diesel / fuel tank","Water tank","LPG tank or cylinder","Chemical tank","Vehicle or tanker","Other"].map(o => <option key={o}>{o}</option>)}
           </select></label>
         <label>Product (optional)
           <select name="Product" value={product} onChange={e => setProduct(e.target.value)}><option value="">Not sure, advise me</option>
